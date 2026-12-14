@@ -47,7 +47,7 @@ with tempfile.TemporaryDirectory() as scratch:
     exclude = root / '.git/info/exclude'
     exclude.write_bytes(b'# personal excludes without final newline')
     run()
-    expected = b'# personal excludes without final newline\n/.llm-wiki/\n'
+    expected = b'# personal excludes without final newline\n/.llm-wiki\n'
     assert exclude.read_bytes() == expected
     assert not (root / '.gitignore').exists()
     run()

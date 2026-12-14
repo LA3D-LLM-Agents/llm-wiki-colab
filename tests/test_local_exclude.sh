@@ -25,7 +25,7 @@ for implementation in ['skills/wiki-init/scripts/ensure-local-exclude.py',
         host_ignore = root / '.gitignore'
         host_ignore.write_bytes(b'# owned by the project\n')
         ensure(root)
-        expected = original + b'\r\n/.llm-wiki/\r\n'
+        expected = original + b'\r\n/.llm-wiki\r\n'
         assert exclude.read_bytes() == expected
         git(root, 'check-ignore', '-q', '.llm-wiki/')
         ensure(root)
@@ -39,7 +39,7 @@ for implementation in ['skills/wiki-init/scripts/ensure-local-exclude.py',
         exclude.unlink()
         host_ignore.unlink()
         ensure(root)
-        assert exclude.read_bytes() == b'/.llm-wiki/\n'
+        assert exclude.read_bytes() == b'/.llm-wiki\n'
         assert not host_ignore.exists()
         # A higher-priority negation must be reported, never silently accepted.
         host_ignore.write_bytes(b'!.llm-wiki/\n')
@@ -49,7 +49,7 @@ for implementation in ['skills/wiki-init/scripts/ensure-local-exclude.py',
             pass
         else:
             raise AssertionError('conflicting .gitignore went unreported')
-        assert exclude.read_bytes() == b'/.llm-wiki/\n'
+        assert exclude.read_bytes() == b'/.llm-wiki\n'
         assert host_ignore.read_bytes() == b'!.llm-wiki/\n'
         host_ignore.unlink()
         # Linked worktrees have a .git file and share the resolved exclude file.
@@ -60,7 +60,7 @@ for implementation in ['skills/wiki-init/scripts/ensure-local-exclude.py',
         exclude.write_bytes(b'# shared excludes\n')
         ensure(linked)
         git(linked, 'check-ignore', '-q', '.llm-wiki/')
-        assert exclude.read_bytes() == b'# shared excludes\n/.llm-wiki/\n'
+        assert exclude.read_bytes() == b'# shared excludes\n/.llm-wiki\n'
         assert (linked / '.git').is_file()
         assert not (linked / '.gitignore').exists()
 print('Local excludes: both installed implementations passed')
