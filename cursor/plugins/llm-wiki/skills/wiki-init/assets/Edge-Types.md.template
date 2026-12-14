@@ -13,8 +13,8 @@ etc.
 
 Forward predicates are author-facing: assert them in YAML frontmatter
 or as inline Variant 1 annotations on body links. Inverse predicates
-are materialised by the KG build pipeline; do not assert them in
-source documents.
+are derived by a knowledge-graph build when one is available; do not
+assert them in source documents.
 
 The full Variant 1 inline annotation form and the rules for choosing
 when to use frontmatter versus inline are in

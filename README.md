@@ -76,6 +76,25 @@ codex plugin remove llm-wiki@llm-wiki-colab
 codex plugin marketplace remove llm-wiki-colab
 ```
 
+## Not included
+
+Three things that earlier versions shipped left this plugin in 0.4.0.
+
+- **Knowledge-graph build and SPARQL queries.**
+  These now ship separately as the `wiki-kg` plugin in [llm-wiki-marketplace](https://github.com/LA3D-LLM-Agents/llm-wiki-marketplace), for Claude Code and Codex.
+  It reads the typed edges in page frontmatter and the links in page bodies.
+  Without it, answer "what connects to what" questions by following typed edges and links across pages.
+- **Multi-writer write protocol (`wiki_push`).**
+  Nothing handles collisions between writers.
+  Skills commit to the wiki locally and push only when you ask, so two writers to one wiki can meet an ordinary Git conflict at push time and resolve it as one.
+- **`/wiki-doctor`.**
+  Problems with the wiki attachment are reported at session start instead.
+
+A wiki scaffolded by an earlier version may still point at a graph pipeline under `core/scripts/kg/` in its `SCHEMA` page.
+That text is part of the wiki, and the plugin does not rewrite it.
+
+See the [0.4.0 release notes](https://github.com/LA3D-LLM-Agents/llm-wiki-colab/releases/tag/v0.4.0) for the reasons.
+
 ## How to cite
 
 If you use this plugin, please cite the paper it implements.
@@ -86,4 +105,4 @@ A machine-readable `CITATION.cff` is included in the source repository.
 
 ## Provenance
 
-Version 0.5.0, built from src commit c0cce7f3b2f78e119da7c12bddfbaea2f8d194d1.
+Version 0.5.1, built from src commit 115a5ed462982d42ea1e78e9f736d4f5c0c52f8f.
