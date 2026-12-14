@@ -9,7 +9,8 @@ import tempfile
 from unittest.mock import patch
 
 with tempfile.TemporaryDirectory() as scratch:
-    base = Path(scratch)
+    # Git reports the resolved checkout path, and macOS temp dirs sit behind a symlink.
+    base = Path(scratch).resolve()
     skill = base / 'standalone skill'
     shutil.copytree(Path(os.environ['PLUGIN_ROOT']) / 'skills/wiki-init', skill)
     config = base / 'gitconfig'
