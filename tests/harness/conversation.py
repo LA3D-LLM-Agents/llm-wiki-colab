@@ -84,7 +84,9 @@ def _message(conversation: Conversation, role, content):
             if key not in part:
                 raise RuntimeError("malformed tool result: missing contents")
             conversation.results.append(_result(kind, part, part[key]))
-        elif kind not in ("thinking", "redacted_thinking", "reasoning"):
+        # tool_addition announces tool definitions (Claude Code 2.1.347); it
+        # carries no message text, call or result.
+        elif kind not in ("thinking", "redacted_thinking", "reasoning", "tool_addition"):
             raise RuntimeError(f"unrecognized conversation part type: {kind}")
 
 
@@ -145,7 +147,8 @@ def parse_codex(records) -> Conversation:
             if "output" not in item:
                 raise RuntimeError("malformed Codex tool result: missing output")
             conversation.results.append(_result(kind, item, item["output"]))
-        elif kind != "reasoning":
+        # additional_tools announces tool definitions (codex-cli 0.170.0).
+        elif kind not in ("reasoning", "additional_tools"):
             raise RuntimeError(f"unrecognized Codex response item: {kind}")
     return conversation
 
@@ -190,6 +193,8 @@ def rendered_prompt(raw):
         raise RuntimeError("expected a nonempty rendered message list")
     texts = []
     for message in messages:
+        if isinstance(message, dict) and message.get("type") == "additional_tools":
+            continue  # Tool definitions, not prompt text (codex-cli 0.170.0).
         if not isinstance(message, dict) or message.get("type") != "message":
             raise RuntimeError("unrecognized rendered prompt message")
         if message.get("role") not in ("system", "developer", "user"):
