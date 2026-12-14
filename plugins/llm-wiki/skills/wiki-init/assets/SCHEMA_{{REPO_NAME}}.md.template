@@ -60,7 +60,7 @@ tags: [topic-a, topic-b]
 - Use `type: untyped` rather than skipping frontmatter entirely
 - Cross-references in frontmatter use `[[Page-Name]]` wikilink format for Obsidian compatibility
 - Cross-references in body text use `[Display](Page-Name)` format for GitHub wiki compatibility
-- The frontmatter feeds the knowledge graph pipeline for SPARQL queries
+- The frontmatter is structured so that a knowledge-graph build can read it when one is available
 
 ## Page types
 
@@ -141,7 +141,7 @@ A typed edge is not a label that says "these two things are related." It is an *
 | `up:` | (none — implicit) | Parent / breadcrumb. Navigate upward in the hierarchy for category context. |
 | `related:` | (none — symmetric) | Fallback — no specific operation contract. Prefer a more specific edge type where one applies. |
 
-**Inverses are materialised by the KG, not authored.** Inverse predicates exist so that a knowledge-graph build can traverse a typed edge in either direction; the build emits the inverse triple automatically from each forward assertion. **Agents do not write `extendedBy:`, `supportedBy:`, etc. in source documents.** When a back-reference would help a reader navigate, add it at the body level (typically in the target page's See also section), not as a frontmatter inverse. See [Edge-Types](Edge-Types) for the full 16-predicate vocabulary.
+**Inverses are derived, not authored.** Inverse predicates exist so that a knowledge-graph build can traverse a typed edge in either direction; when one is available it derives the inverse triple from each forward assertion, and nothing else materialises it. **Agents do not write `extendedBy:`, `supportedBy:`, etc. in source documents.** When a back-reference would help a reader navigate, add it at the body level (typically in the target page's See also section), not as a frontmatter inverse. See [Edge-Types](Edge-Types) for the full 16-predicate vocabulary.
 
 Practical implications:
 
